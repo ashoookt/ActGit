@@ -1,0 +1,62 @@
+# Welcome message (outside functions as required)
+print("Welcome to Airline Ticketing System!\n")
+
+# 1. Function to get name
+def get_name():
+    return input("Enter your name: ")
+
+# 2. Function to get age
+def get_age():
+    return int(input("Enter your age: "))
+
+# 3. Function to get civil status
+def get_civil_status():
+    return input("Enter your civil status (Single/Married): ")
+
+# 4. Function to get ticket class
+def get_ticket_class():
+    print("Ticket Classes: [1] Economy - 5000, [2] Business - 10000, [3] First Class - 15000")
+    choice = int(input("Choose your ticket class (1-3): "))
+    if choice == 1:
+        return "Economy", 5000
+    elif choice == 2:
+        return "Business", 10000
+    elif choice == 3:
+        return "First Class", 15000
+    else:
+        print("Invalid choice, defaulting to Economy.")
+        return "Economy", 5000
+
+# 5. Function to get luggage weight
+def get_luggage_weight():
+    return float(input("Enter luggage weight (kg): "))
+
+# 6. Function to compute extra luggage fee
+def compute_luggage_fee(weight):
+    if weight <= 20:
+        return 0
+    else:
+        return (weight - 20) * 200  # 200 per excess kg
+
+# 7. Function to display summary
+def display_summary(name, age, status, ticket, base_price, luggage_fee):
+    total = base_price + luggage_fee
+    print("\n------ Passenger Summary ------")
+    print(f"Name: {name}")
+    print(f"Age: {age}")
+    print(f"Civil Status: {status}")
+    print(f"Ticket Class: {ticket}")
+    print(f"Base Ticket Price: {base_price}")
+    print(f"Luggage Fee: {luggage_fee}")
+    print(f"Total Price: {total}")
+    print("------------------------------")
+
+# Main program flow
+name = get_name()
+age = get_age()
+status = get_civil_status()
+ticket, base_price = get_ticket_class()
+weight = get_luggage_weight()
+luggage_fee = compute_luggage_fee(weight)
+
+display_summary(name, age, status, ticket, base_price, luggage_fee)
